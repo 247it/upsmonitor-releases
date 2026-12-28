@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>upsmonitor</id>
+    <version>1.16.2</version>
+    <title>UPS Hyper-V Shutdown Monitor</title>
+    <authors>247-IT Dirk Rothkögel</authors>
+    <owners>247-IT</owners>
+    <packageSourceUrl>https://github.com/247it/upsmonitor-releases/tree/main/chocolatey/upsmonitor</packageSourceUrl>
+    <projectUrl>https://upsmonitor.de/en/</projectUrl>
+    <iconUrl>https://upsmonitor.de/icon-256.png</iconUrl>
+    <licenseUrl>https://upsmonitor.de/en/terms.html</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <docsUrl>https://upsmonitor.de/en/setup-guide.html</docsUrl>
+    <copyright>Copyright © 2026 Dirk Rothkögel</copyright>
+    <tags>upsmonitor ups ups-monitoring hyper-v shutdown power-outage snmp nut apc eaton virtualization windows-service admin trial</tags>
+    <summary>Monitors a UPS via SNMP or NUT and gracefully shuts down Hyper-V hosts and all their VMs during a power outage.</summary>
+    <description><![CDATA[UPS Hyper-V Shutdown Monitor (UPSmonitor) monitors UPS units via SNMP v1/v2c/v3 or NUT and, during a power outage, gracefully shuts down Microsoft Hyper-V hosts and all their virtual machines in a defined order before the UPS battery runs out.
+
+## Features
+
+- Monitors UPS units via SNMP v1/v2c/v3 (APC, Eaton, Socomec, Vertiv/Liebert, Huawei, CyberPower, Legrand, RFC 1628 as a fallback) or NUT
+- Shuts down or saves each VM in a configurable order, then the Hyper-V host, via WinRM/PowerShell Remoting
+- Includes additional physical servers without Hyper-V
+- Runs as a Windows service, with a desktop app for configuration
+- Test mode runs the whole sequence without shutting anything down
+- Measurements, configuration, credentials and logs stay on your server
+
+## License
+
+Proprietary software. 30-day free trial with every feature unlocked. After that, a one-time license (Standard, Pro or Enterprise) is required, see https://upsmonitor.de/en/#editions. Sold to businesses only.
+
+## Package notes
+
+- The package downloads the official, digitally signed installer from the publisher's GitHub releases and verifies its SHA-256 checksum.
+- It installs for all users to `C:\Program Files\247-IT\UpsHyperVShutdown` and installs and starts the Windows service `UpsHyperVShutdown`. The installer includes .NET 10.
+- Requires Windows 10 or 11, or Windows Server 2019 or later, 64-bit.
+- Configuration, credentials and license are stored in `%ProgramData%\UPSHyperVShutdown` and are kept on upgrade and uninstall.
+]]></description>
+    <releaseNotes>https://github.com/247it/upsmonitor-releases/releases/tag/v1.16.2</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
